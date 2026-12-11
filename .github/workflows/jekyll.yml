@@ -34,7 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ ubuntu-26.04 ]
-        ruby: [ruby-3.4.9]
+        ruby: [ruby-3.4.0]
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v7
@@ -83,9 +83,9 @@ jobs:
     - run: echo "JAVA_HOME=${JAVA_HOME_26_X64:-${JAVA_HOME_26_arm64:-}}" >> "$GITHUB_ENV"
       if: startsWith(steps.ruby.outputs.ruby, 'jruby-')
 
-    - name: Install system ruby for ruby-3.4.9
+    - name: Install system ruby for ruby-3.4.0
       run: sudo apt-get install -y --no-install-recommends ruby
-      if: startsWith(matrix.os, 'ubuntu') && steps.ruby.outputs.ruby == 'ruby-3.4.9'
+      if: startsWith(matrix.os, 'ubuntu') && steps.ruby.outputs.ruby == 'ruby-3.4.0'
 
     - name: Set PREFIX
       run: |
