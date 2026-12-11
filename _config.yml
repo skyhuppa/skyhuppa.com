@@ -21,7 +21,7 @@ title                    : "Mobile Dev"
 title_separator          : "-"
 subtitle                 : "skyhuppa" # site tagline that appears below site title in masthead
 name                     : "skyhuppa"
-description              : "Keep your mobile device fixed and updated"
+description              : "Keep your faulty mobile devices fixed and updated"
 url                      : # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
