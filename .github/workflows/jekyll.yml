@@ -37,7 +37,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ ubuntu-26.04 ]
-        ruby: [ruby-2.3.0]
+        ruby: [ruby-3.4]
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v7
@@ -79,8 +79,7 @@ jobs:
       run: ruby-build --definitions
 
       # Install packages
-    - run: sudo apt-get install -y --no-install-recommends libyaml-dev libgdbm-dev libreadline-dev libncurses5-dev build-essential
-    - run: sudo apt gem install kramdown-parser-gfm   
+    - run: sudo apt-get install -y --no-install-recommends libyaml-dev libgdbm-dev libreadline-dev libncurses5-dev build-essential  
       if: startsWith(matrix.os, 'ubuntu') && startsWith(steps.ruby.outputs.ruby, 'ruby-')
     - run: sudo apt-get install -y --no-install-recommends libyaml-dev
       if: startsWith(matrix.os, 'ubuntu') && startsWith(steps.ruby.outputs.ruby, 'truffleruby')
@@ -133,7 +132,7 @@ jobs:
     - run: ruby --version
     - run: ruby -ropen-uri -e 'puts URI.send(:open, %{https://rubygems.org/}) { |f| f.read(1024) }'
     - name: Install JSON gem
-      run: gem install json -v '2.7.0' $NO_DOCUMENT
+      run: gem install json -v '3.2.0' $NO_DOCUMENT
     - run: bundle --version
     - run: bundle install
     - run: bundle exec rake --version
