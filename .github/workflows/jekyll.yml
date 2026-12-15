@@ -64,7 +64,7 @@ jobs:
 
     - name: Set NO_DOCUMENT
       run: |
-        if [[ "${{ steps.ruby.outputs.ruby }}" == ruby-1.9* ]]; then
+        if [[ "${{ steps.ruby.outputs.ruby }}" == ruby-3.4* ]]; then
           echo "NO_DOCUMENT=--no-ri --no-rdoc" >> $GITHUB_ENV
         else
           echo "NO_DOCUMENT=--no-document" >> $GITHUB_ENV
@@ -132,7 +132,7 @@ jobs:
     - run: ruby --version
     - run: ruby -ropen-uri -e 'puts URI.send(:open, %{https://rubygems.org/}) { |f| f.read(1024) }'
     - name: Install JSON gem
-      run: gem install json -v '3.2' $NO_DOCUMENT # 2.21.2
+      run: gem install json -v '2.21.2' $NO_DOCUMENT # 2.21.2
     - run: bundle --version
     - run: bundle install
   #  - run: bundle exec rake --version
