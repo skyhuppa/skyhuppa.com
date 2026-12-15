@@ -135,7 +135,7 @@ jobs:
       run: gem install json -v '3.2.0' $NO_DOCUMENT
     - run: bundle --version
     - run: bundle install
-    - run: bundle exec rake --version
+  #  - run: bundle exec rake --version
   #  - run: ruby test_subprocess.rb
 
     - name: Setup Pages
