@@ -26,6 +26,9 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+
+env:
+  GITHUB_TOKEN: ${{secrets.GH_TOKEN}}
 jobs:
   # Build job
   build:
@@ -93,7 +96,7 @@ jobs:
         if [[ $ruby == ruby-* ]]; then
           # See https://github.com/ruby/setup-ruby/issues/98
           arch=$(node -e 'console.log(os.arch())')
-          echo "PREFIX=$RUNNER_HOSTED_TOOL_CACHE/Ruby/${ruby#ruby-}/$arch" >> $GITHUB_ENV
+          echo "PREFIX=$RUNNER_TOOL_CACHE/Ruby/${ruby#ruby-}/$arch" >> $GITHUB_ENV
         else
           echo "PREFIX=$HOME/.rubies/$ruby" >> $GITHUB_ENV
         fi
