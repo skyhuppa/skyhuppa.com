@@ -93,7 +93,7 @@ jobs:
         if [[ $ruby == ruby-* ]]; then
           # See https://github.com/ruby/setup-ruby/issues/98
           arch=$(node -e 'console.log(os.arch())')
-          echo "PREFIX=$opt/hostedtoolcache/Ruby/${ruby#ruby-}/$arch" >> $GITHUB_ENV
+          echo "PREFIX=$hostedtoolcache/Ruby/${ruby#ruby-}/$arch" >> $GITHUB_ENV
         else
           echo "PREFIX=$HOME/.rubies/$ruby" >> $GITHUB_ENV
         fi
