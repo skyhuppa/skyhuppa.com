@@ -76,16 +76,16 @@ jobs:
       run: ruby-build --definitions
 
       # Install packages
-    - run: sudo apt-get install -y --no-install-recommends libyaml-dev libgdbm-dev libreadline-dev libncurses5-dev
-      if: startsWith(matrix.os, 'ubuntu') && startsWith(steps.ruby.outputs.ruby, 'ruby-')
-    - run: sudo apt-get install -y --no-install-recommends libyaml-dev
-      if: startsWith(matrix.os, 'ubuntu') && startsWith(steps.ruby.outputs.ruby, 'truffleruby')
+    - run: sudo apt-get install -y build-essential ruby-dev # --no-install-recommends libyaml-dev libgdbm-dev libreadline-dev libncurses5-dev
+   #   if: startsWith(matrix.os, 'ubuntu') && startsWith(steps.ruby.outputs.ruby, 'ruby-')
+   # - run: sudo apt-get install -y --no-install-recommends libyaml-dev
+   #   if: startsWith(matrix.os, 'ubuntu') && startsWith(steps.ruby.outputs.ruby, 'truffleruby')
     - run: echo "JAVA_HOME=${JAVA_HOME_26_X64:-${JAVA_HOME_26_arm64:-}}" >> "$GITHUB_ENV"
       if: startsWith(steps.ruby.outputs.ruby, 'jruby-')
 
-    - name: Install system ruby for ruby-3.4.0
-      run: sudo apt-get install -y --no-install-recommends ruby
-      if: startsWith(matrix.os, 'ubuntu') && steps.ruby.outputs.ruby == 'ruby-3.4.0'
+   # - name: Install system ruby for ruby-3.4.0
+   #   run: sudo apt-get install -y --no-install-recommends ruby
+   #   if: startsWith(matrix.os, 'ubuntu') && steps.ruby.outputs.ruby == 'ruby-3.4.0'
 
     - name: Set PREFIX
       run: |
