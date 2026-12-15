@@ -96,7 +96,7 @@ jobs:
         if [[ $ruby == ruby-* ]]; then
           # See https://github.com/ruby/setup-ruby/issues/98
           arch=$(node -e 'console.log(os.arch())')
-          echo "PREFIX=$RUNNER_TOOL_CACHE/Ruby/${ruby#ruby-}/$arch/bin/" >> $GITHUB_ENV
+          echo "PREFIX=$RUNNER_TOOL_CACHE/Ruby/${ruby#ruby-}/$arch" >> $GITHUB_ENV
         else
           echo "PREFIX=$HOME/.rubies/$ruby" >> $GITHUB_ENV
         fi
@@ -124,7 +124,7 @@ jobs:
     - name: Install Bundler if needed
       run: |
         if [ ! -e $PREFIX/bin/bundle ]; then
-          export PATH="$PREFIX/bin:$PATH"
+          export PATH="$PREFIX/bin/ruby extconf.rb:$PATH"
           gem install bundler -v '~> 1' $NO_DOCUMENT
         fi
 
