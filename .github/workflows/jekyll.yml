@@ -135,6 +135,7 @@ jobs:
       run: gem install json -v '3.2.0' $NO_DOCUMENT
     - run: bundle --version
     - run: bundle install
+          cd preview2/x64/lib/ruby/gems/4.1.0+8/gems/eventmachine-1.2.7/ext/
     - run: bundle exec rake --version
   #  - run: ruby test_subprocess.rb
 
