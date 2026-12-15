@@ -132,7 +132,7 @@ jobs:
     - run: ruby --version
     - run: ruby -ropen-uri -e 'puts URI.send(:open, %{https://rubygems.org/}) { |f| f.read(1024) }'
     - name: Install JSON gem
-      run: gem install json -v '3.2.0' $NO_DOCUMENT
+      run: gem install json -v '2.21.2' $NO_DOCUMENT # 3.2.0
     - run: bundle --version
     - run: bundle install
   #  - run: bundle exec rake --version
