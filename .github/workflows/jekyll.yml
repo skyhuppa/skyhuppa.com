@@ -86,9 +86,9 @@ jobs:
     - run: echo "JAVA_HOME=${JAVA_HOME_26_X64:-${JAVA_HOME_26_arm64:-}}" >> "$GITHUB_ENV"
       if: startsWith(steps.ruby.outputs.ruby, 'jruby-')
 
-    - name: Install system ruby for ruby-3.4.0
+    - name: Install system ruby for ruby-3.4
       run: sudo apt-get install -y --no-install-recommends ruby
-      if: startsWith(matrix.os, 'ubuntu') && steps.ruby.outputs.ruby == 'ruby-3.4.0'
+      if: startsWith(matrix.os, 'ubuntu') && steps.ruby.outputs.ruby == 'ruby-3.4'
 
     - name: Set PREFIX
       run: |
@@ -104,16 +104,16 @@ jobs:
 
     # Apple clang defaults to -Werror=implicit-function-declaration, but extconf.rb expects it to be not fatal
     # See https://bugs.ruby-lang.org/issues/17777 for 2.6.7
-    - name: Set warnflags for Ruby <= 2.2
-      run: echo "warnflags=-Wno-error=implicit-function-declaration" >> $GITHUB_ENV
-      if: startsWith(steps.ruby.outputs.ruby, 'ruby-1.9') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.0') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.1') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.2') || steps.ruby.outputs.ruby == 'ruby-2.6.7'
+   # - name: Set warnflags for Ruby <= 2.2
+   #   run: echo "warnflags=-Wno-error=implicit-function-declaration" >> $GITHUB_ENV
+  #    if: startsWith(steps.ruby.outputs.ruby, 'ruby-1.9') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.0') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.1') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.2') || steps.ruby.outputs.ruby == 'ruby-2.6.7'
 
-    - name: Set RUBY_CONFIGURE_OPTS
-      run: echo 'RUBY_CONFIGURE_OPTS=--enable-shared --disable-install-doc' >> $GITHUB_ENV
+   # - name: Set RUBY_CONFIGURE_OPTS
+   #   run: echo 'RUBY_CONFIGURE_OPTS=--enable-shared --disable-install-doc' >> $GITHUB_ENV
     # https://github.com/rbenv/ruby-build/discussions/1961#discussioncomment-4031745
-    - name: Override RUBY_CONFIGURE_OPTS if macos-arm64 ruby-3.1
-      run: echo 'RUBY_CONFIGURE_OPTS=--disable-shared --disable-install-doc' >> $GITHUB_ENV
-      if: matrix.os == 'macos-15' && startsWith(steps.ruby.outputs.ruby, 'ruby-3.1')
+   # - name: Override RUBY_CONFIGURE_OPTS if macos-arm64 ruby-3.1
+   #   run: echo 'RUBY_CONFIGURE_OPTS=--disable-shared --disable-install-doc' >> $GITHUB_ENV
+   #   if: matrix.os == 'macos-15' && startsWith(steps.ruby.outputs.ruby, 'ruby-3.1')
 
     - name: Build Ruby
       run: ruby-build --verbose ${{ steps.ruby.outputs.ruby }} $PREFIX
@@ -132,7 +132,7 @@ jobs:
     - run: ruby --version
     - run: ruby -ropen-uri -e 'puts URI.send(:open, %{https://rubygems.org/}) { |f| f.read(1024) }'
     - name: Install JSON gem
-      run: gem install json -v '2.21.2' $NO_DOCUMENT # 3.2.0
+      run: gem install json -v '3.2' $NO_DOCUMENT # 2.21.2
     - run: bundle --version
     - run: bundle install
   #  - run: bundle exec rake --version
