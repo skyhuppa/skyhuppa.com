@@ -59,13 +59,13 @@ jobs:
  #   - name: Check if already built
  #     run: '! curl -s -L --head --fail https://github.com/ruby/ruby-builder/releases/download/${{ steps.ruby.outputs.tag }}/${{ steps.ruby.outputs.archive }}'
 
-    - name: Set NO_DOCUMENT
-      run: |
-        if [[ "${{ steps.ruby.outputs.ruby }}" == ruby-1.9* ]]; then
-          echo "NO_DOCUMENT=--no-ri --no-rdoc" >> $GITHUB_ENV
-        else
-          echo "NO_DOCUMENT=--no-document" >> $GITHUB_ENV
-        fi
+  #  - name: Set NO_DOCUMENT
+  #    run: |
+  #      if [[ "${{ steps.ruby.outputs.ruby }}" == ruby-1.9* ]]; then
+  #        echo "NO_DOCUMENT=--no-ri --no-rdoc" >> $GITHUB_ENV
+  #      else
+  #        echo "NO_DOCUMENT=--no-document" >> $GITHUB_ENV
+  #      fi
 
     - name: Clone ruby-build
       run: git clone https://github.com/rbenv/ruby-build.git
@@ -101,16 +101,16 @@ jobs:
 
     # Apple clang defaults to -Werror=implicit-function-declaration, but extconf.rb expects it to be not fatal
     # See https://bugs.ruby-lang.org/issues/17777 for 2.6.7
-    - name: Set warnflags for Ruby <= 2.2
-      run: echo "warnflags=-Wno-error=implicit-function-declaration" >> $GITHUB_ENV
-      if: startsWith(steps.ruby.outputs.ruby, 'ruby-1.9') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.0') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.1') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.2') || steps.ruby.outputs.ruby == 'ruby-2.6.7'
+   # - name: Set warnflags for Ruby <= 2.2
+   #   run: echo "warnflags=-Wno-error=implicit-function-declaration" >> $GITHUB_ENV
+   #   if: startsWith(steps.ruby.outputs.ruby, 'ruby-1.9') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.0') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.1') || startsWith(steps.ruby.outputs.ruby, 'ruby-2.2') || steps.ruby.outputs.ruby == 'ruby-2.6.7'
 
-    - name: Set RUBY_CONFIGURE_OPTS
-      run: echo 'RUBY_CONFIGURE_OPTS=--enable-shared --disable-install-doc' >> $GITHUB_ENV
+   # - name: Set RUBY_CONFIGURE_OPTS
+   #   run: echo 'RUBY_CONFIGURE_OPTS=--enable-shared --disable-install-doc' >> $GITHUB_ENV
     # https://github.com/rbenv/ruby-build/discussions/1961#discussioncomment-4031745
-    - name: Override RUBY_CONFIGURE_OPTS if macos-arm64 ruby-3.1
-      run: echo 'RUBY_CONFIGURE_OPTS=--disable-shared --disable-install-doc' >> $GITHUB_ENV
-      if: matrix.os == 'macos-15' && startsWith(steps.ruby.outputs.ruby, 'ruby-3.1')
+   # - name: Override RUBY_CONFIGURE_OPTS if macos-arm64 ruby-3.1
+   #   run: echo 'RUBY_CONFIGURE_OPTS=--disable-shared --disable-install-doc' >> $GITHUB_ENV
+   #   if: matrix.os == 'macos-15' && startsWith(steps.ruby.outputs.ruby, 'ruby-3.1')
 
     - name: Build Ruby
       run: ruby-build --verbose ${{ steps.ruby.outputs.ruby }} $PREFIX
