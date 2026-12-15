@@ -117,8 +117,8 @@ jobs:
 
     - name: Build Ruby
       run: ruby-build --verbose ${{ steps.ruby.outputs.ruby }} $PREFIX
-    #  env:
-    #    CPPFLAGS: "-DENABLE_PATH_CHECK=0" # https://github.com/actions/virtual-environments/issues/267
+      env:
+        CPPFLAGS: "-DENABLE_PATH_CHECK=0" # https://github.com/actions/virtual-environments/issues/267
     - name: Create archive
       run: tar czf ${{ steps.ruby.outputs.archive }} -C $(dirname $PREFIX) $(basename $PREFIX)
     - name: Install Bundler if needed
@@ -132,7 +132,7 @@ jobs:
     - run: ruby --version
     - run: ruby -ropen-uri -e 'puts URI.send(:open, %{https://rubygems.org/}) { |f| f.read(1024) }'
     - name: Install JSON gem
-      run: gem install json -v '3.2.0' $NO_DOCUMENT
+      run: gem install json -v '2.7.0' $NO_DOCUMENT
     - run: bundle --version
     - run: bundle install
     - run: bundle exec rake --version
